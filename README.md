@@ -103,6 +103,7 @@ every game start, so save them before relaunching.
 
 - Any mod that changes mount or riding inputs will probably conflict.
 - [Crimson Route](https://www.nexusmods.com/crimsondesert/mods/3175) - ✅
+- [Simple Cinematic Travel](https://www.nexusmods.com/crimsondesert/mods/4071) - ✅
 - [Horse Tap Brake](https://www.nexusmods.com/crimsondesert/mods/3666) - not compatible. I done eated their mod to help make mine better (with permission).
 
 ## For mod authors
