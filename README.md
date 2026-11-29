@@ -102,8 +102,8 @@ every game start, so save them before relaunching.
 ## Compatibility
 
 - Any mod that changes mount or riding inputs will probably conflict.
-- [Crimson Route](https://www.nexusmods.com/crimsondesert/mods/3175) - ✅
-- [Simple Cinematic Travel](https://www.nexusmods.com/crimsondesert/mods/4071) - ✅
+- [Crimson Route](https://www.nexusmods.com/crimsondesert/mods/3175) - Use a version that calls the suspension API in Proper Horse Controls.
+- [Simple Cinematic Travel](https://www.nexusmods.com/crimsondesert/mods/4071) - Use a version that calls the suspension API in Proper Horse Controls.
 - [Horse Tap Brake](https://www.nexusmods.com/crimsondesert/mods/3666) - not compatible. I done eated their mod to help make mine better (with permission).
 
 ## For mod authors
