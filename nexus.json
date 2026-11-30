@@ -1,0 +1,10 @@
+{
+  "game_domain": "crimsondesert",
+  "mod": 4121,
+  "file_id": "8332491",
+  "display_name": "Proper Horse Controls",
+  "category": "main",
+  "zip": "build/ProperHorseControls-{version}.zip",
+  "changelog": "mod_page/changelog.txt",
+  "description": "mod_page/description.bbcode"
+}

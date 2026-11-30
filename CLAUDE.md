@@ -53,6 +53,8 @@ artefacts in `docs/state/environment.json`; the session start check compares the
 
 For a release, follow the `release` skill. `python tools/pack.py` builds, then writes `build/ProperHorseControls-<version>.zip` with
 `ProperHorseControls/` holding the asi, the ini, `LICENSE` and `THIRD_PARTY_NOTICES.txt`, with `Logging=0` in the zipped ini whatever the source has.
+The skill then publishes the zip, changelog entry and mod page description with `../_shared/nexus/nexus_release.py`,
+configured by `nexus.json`; it needs `NEXUS_API_KEY` set ([findings/nexus-api.md](docs/findings/nexus-api.md)).
 
 ## Working notes
 
