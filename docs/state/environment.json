@@ -2,9 +2,9 @@
   "schema": 1,
   "facts": {
     "game_dir": "Z:/SteamLibrary/steamapps/common/Crimson Desert",
-    "exe_timestamp": "0x6B07E5E9",
-    "exe_seen": "2026-11-26",
-    "exe_baselines": "../_shared/exe-baseline/ holds 0x6AED2E85, 0x6AF5D198, 0x6AFDC0CF and 0x6B07E5E9",
+    "exe_timestamp": "0x6B0D18E9",
+    "exe_seen": "2026-11-30",
+    "exe_baselines": "../_shared/exe-baseline/ holds 0x6AED2E85, 0x6AF5D198, 0x6AFDC0CF, 0x6B07E5E9 and 0x6B0D18E9",
     "dlc": "dlc_01 (Charting the Unknown), installed 2026-11-08 in dlc/dlc_01/",
     "test_save": "save slot 1, edited to add mounts other than the horse when a test needs them",
     "nexus_version": "1.4.1"
