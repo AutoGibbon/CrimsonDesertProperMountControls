@@ -18,9 +18,9 @@ Nothing.
 ## Gotchas
 
 - **Game update:** when the session start check reports a changed exe, follow the `game-update` skill.
-- **CDMW:** `../_shared/cdmw-src` is at `c504d77`, the first commit that reads `0x6B07E5E9`'s charts. weatherMod hasn't
+- **CDMW:** `../_shared/cdmw-src` is at `d297b3c` (0.12.0-alpha.11), the first release that reads `0x6B196C20`'s charts. weatherMod hasn't
   been checked on the new build or the new CDMW; the user does that from the weatherMod project.
-- **Chart tools:** `tools/chart_node_branches.py` and `tools/chart_branches.py` don't know the `0x28E` logic tokens of
+- **Chart tools:** `tools/chart_node_branches.py` and `tools/chart_branches.py` don't know the `0x28E` or `0x290` logic tokens of
   `0x6B07E5E9` ([charts-and-braking.md](findings/charts-and-braking.md)), so they misread `AND`, `OR` and `NOT` on this
   build until fixed the way `tools/check_charts.py` was.
 - **Boats findings build:** [boats/static-findings.md](boats/static-findings.md) predates `0x6B07E5E9`. Re-check the

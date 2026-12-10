@@ -71,8 +71,8 @@ def branches(path: Path):
     indices = struct.unpack_from(f"<{ix.count}H", d, ix.offset)
     starts = sorted(set(indices))
     # Use the newest base whose AND, OR and NOT appear: game update 0x6AF5D198 moved them from 0x287 to 0x28B, where
-    # 0x287 became an ordinary type, and 0x6B07E5E9 moved them to 0x28E.
-    logic = next((b for b in (0x28E, 0x28B, 0x287) if any(dw[s] in (b, b + 1, b + 2) for s in starts)), 0x287)
+    # 0x287 became an ordinary type, 0x6B07E5E9 moved them to 0x28E, and 0x6B196C20 to 0x290.
+    logic = next((b for b in (0x290, 0x28E, 0x28B, 0x287) if any(dw[s] in (b, b + 1, b + 2) for s in starts)), 0x287)
 
     def show(i):
         n = next((s for s in starts if s > i), len(dw))
