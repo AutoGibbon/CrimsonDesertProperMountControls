@@ -7,14 +7,14 @@
     "exe_baselines": "../_shared/exe-baseline/ holds 0x6AED2E85, 0x6AF5D198, 0x6AFDC0CF, 0x6B07E5E9, 0x6B0D18E9 and 0x6B196C20",
     "dlc": "dlc_01 (Charting the Unknown), installed 2026-11-08 in dlc/dlc_01/",
     "test_save": "save slot 1, edited to add mounts other than the horse when a test needs them",
-    "nexus_version": "1.4.1"
+    "nexus_version": "1.4.2"
   },
   "artefacts": [
     {
       "name": "ProperHorseControls.asi (DMM)",
       "built": "build/HorseSteer/Release/ProperHorseControls.asi",
       "deployed": "E:/Tools/mods/crimson desert/DMM/mods/ProperHorseControls.asi",
-      "commit": "release 1.4.2, not yet committed",
+      "commit": "a4e281e",
       "date": "2026-12-10",
       "enabled": true,
       "notes": "The 1.4.2 release build, the same file as in build/ProperHorseControls-1.4.2.zip"
@@ -23,10 +23,10 @@
       "name": "ProperHorseControls.asi (bin64)",
       "built": "build/HorseSteer/Release/ProperHorseControls.asi",
       "deployed": "Z:/SteamLibrary/steamapps/common/Crimson Desert/bin64/ProperHorseControls.asi",
-      "commit": "d51e003",
+      "commit": "a4e281e",
       "date": "2026-12-10",
       "enabled": true,
-      "notes": "Copied from DMM on apply. bin64/ProperHorseControls.ini has Logging=1, from the 0x6B196C20 in-game check"
+      "notes": "Copied from DMM on apply; 1.4.2 ran MOD ACTIVE in game. bin64/ProperHorseControls.ini has Logging=1, from the 0x6B196C20 in-game check"
     },
     {
       "name": "ProperHorseControls-1.4.1.zip",
@@ -38,9 +38,9 @@
     {
       "name": "ProperHorseControls-1.4.2.zip",
       "built": "build/ProperHorseControls-1.4.2.zip",
-      "commit": "release 1.4.2, not yet committed",
+      "commit": "a4e281e",
       "date": "2026-12-10",
-      "notes": "Packed for in-game verification; not yet on Nexus"
+      "notes": "On Nexus as version 38521561704496"
     }
   ],
   "installed": [

@@ -320,10 +320,14 @@
       "id": "release-1-4-2",
       "workstream": "land-mounts",
       "title": "Release 1.4.2: updated for game 2.07 (0x6B196C20), vtables found by constructor signature",
-      "status": "in_progress",
+      "status": "done",
       "done_when": ["tagged, packed with `tools/pack.py`, published to Nexus"],
       "depends_on": ["startup-lookups"],
-      "evidence": [],
+      "evidence": [
+        "tag 1.4.2 at a4e281e, packed with tools/pack.py",
+        "Nexus version 38521561704496 created by nexus_release.py publish on 2026-12-10",
+        "packed asi ran MOD ACTIVE: all features enabled in game on 0x6B196C20, user confirmed"
+      ],
       "updated": "2026-12-10"
     }
   ]
