@@ -17,16 +17,16 @@
       "commit": "d51e003",
       "date": "2026-12-10",
       "enabled": true,
-      "notes": "Test build for game 0x6B196C20, built with Visual Studio 2026 Build Tools. Not yet applied in DMM, so bin64 still holds 1.4.1"
+      "notes": "Test build for game 0x6B196C20, built with Visual Studio 2026 Build Tools. MOD ACTIVE with all features in game on 2026-12-10"
     },
     {
       "name": "ProperHorseControls.asi (bin64)",
       "built": "build/HorseSteer/Release/ProperHorseControls.asi",
       "deployed": "Z:/SteamLibrary/steamapps/common/Crimson Desert/bin64/ProperHorseControls.asi",
-      "commit": "045f9de",
-      "date": "2026-11-16",
+      "commit": "d51e003",
+      "date": "2026-12-10",
       "enabled": true,
-      "notes": "Copied from DMM on apply. bin64/ProperHorseControls.ini has Logging=0; set Logging=1 there before a test"
+      "notes": "Copied from DMM on apply. bin64/ProperHorseControls.ini has Logging=1, from the 0x6B196C20 in-game check"
     },
     {
       "name": "ProperHorseControls-1.4.1.zip",

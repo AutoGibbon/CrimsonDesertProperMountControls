@@ -139,7 +139,7 @@ KNOWN = {
         "cachedCondition": 0x3B99E0,
         "cachedConditionSlot": 78,
     },
-    0x6B196C20: {  # Steam build of 2026-12-10
+    0x6B196C20: {  # Steam build of 2026-12-10; in-game check 2026-12-10, log in scratch/probe-runs/game-0x6B196C20-smoke
         "vtActorManager": 0x5B9F1F8,
         "vtVehicleComponent": 0x5B9F248,
         "vtRodeoUi": 0x5CC91F0,
