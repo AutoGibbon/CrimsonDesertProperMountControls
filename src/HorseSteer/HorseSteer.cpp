@@ -30,7 +30,7 @@
 
 namespace {
 
-constexpr const char* kVersion = "1.4.1";
+constexpr const char* kVersion = "1.4.2";
 
 // A code signature with ?? for bytes that vary, and the target's distance from its first byte, which must be literal.
 // tools/check_lookups.py runs the same lookups on saved exes, so change both together.

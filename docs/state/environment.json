@@ -14,10 +14,10 @@
       "name": "ProperHorseControls.asi (DMM)",
       "built": "build/HorseSteer/Release/ProperHorseControls.asi",
       "deployed": "E:/Tools/mods/crimson desert/DMM/mods/ProperHorseControls.asi",
-      "commit": "d51e003",
+      "commit": "release 1.4.2, not yet committed",
       "date": "2026-12-10",
       "enabled": true,
-      "notes": "Test build for game 0x6B196C20, built with Visual Studio 2026 Build Tools. MOD ACTIVE with all features in game on 2026-12-10"
+      "notes": "The 1.4.2 release build, the same file as in build/ProperHorseControls-1.4.2.zip"
     },
     {
       "name": "ProperHorseControls.asi (bin64)",
@@ -34,6 +34,13 @@
       "commit": "045f9de",
       "date": "2026-11-16",
       "notes": "On Nexus"
+    },
+    {
+      "name": "ProperHorseControls-1.4.2.zip",
+      "built": "build/ProperHorseControls-1.4.2.zip",
+      "commit": "release 1.4.2, not yet committed",
+      "date": "2026-12-10",
+      "notes": "Packed for in-game verification; not yet on Nexus"
     }
   ],
   "installed": [

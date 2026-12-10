@@ -315,6 +315,16 @@
       ],
       "detail": "docs/tests/stage-50.md",
       "updated": "2026-11-26"
+    },
+    {
+      "id": "release-1-4-2",
+      "workstream": "land-mounts",
+      "title": "Release 1.4.2: updated for game 2.07 (0x6B196C20), vtables found by constructor signature",
+      "status": "in_progress",
+      "done_when": ["tagged, packed with `tools/pack.py`, published to Nexus"],
+      "depends_on": ["startup-lookups"],
+      "evidence": [],
+      "updated": "2026-12-10"
     }
   ]
 }
