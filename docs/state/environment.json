@@ -2,9 +2,9 @@
   "schema": 1,
   "facts": {
     "game_dir": "Z:/SteamLibrary/steamapps/common/Crimson Desert",
-    "exe_timestamp": "0x6B0D18E9",
-    "exe_seen": "2026-11-30",
-    "exe_baselines": "../_shared/exe-baseline/ holds 0x6AED2E85, 0x6AF5D198, 0x6AFDC0CF, 0x6B07E5E9 and 0x6B0D18E9",
+    "exe_timestamp": "0x6B196C20",
+    "exe_seen": "2026-12-10",
+    "exe_baselines": "../_shared/exe-baseline/ holds 0x6AED2E85, 0x6AF5D198, 0x6AFDC0CF, 0x6B07E5E9, 0x6B0D18E9 and 0x6B196C20",
     "dlc": "dlc_01 (Charting the Unknown), installed 2026-11-08 in dlc/dlc_01/",
     "test_save": "save slot 1, edited to add mounts other than the horse when a test needs them",
     "nexus_version": "1.4.1"
@@ -14,10 +14,10 @@
       "name": "ProperHorseControls.asi (DMM)",
       "built": "build/HorseSteer/Release/ProperHorseControls.asi",
       "deployed": "E:/Tools/mods/crimson desert/DMM/mods/ProperHorseControls.asi",
-      "commit": "045f9de",
-      "date": "2026-11-16",
+      "commit": "1.4.1 plus vtable lookups by constructor signature (commit after d4fe77f)",
+      "date": "2026-12-10",
       "enabled": true,
-      "notes": "The 1.4.1 release build, the same file as in build/ProperHorseControls-1.4.1.zip"
+      "notes": "Test build for game 0x6B196C20, built with Visual Studio 2026 Build Tools. Not yet applied in DMM, so bin64 still holds 1.4.1"
     },
     {
       "name": "ProperHorseControls.asi (bin64)",

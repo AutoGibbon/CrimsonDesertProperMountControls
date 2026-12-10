@@ -20,14 +20,20 @@ later build's. [stage-10](../tests/stage-10.md) found all of these in live memor
 | Variable in `HorseSteer.cpp` | Address | Lookup | What it is |
 | --- | --- | --- | --- |
 | `g_worldSystemSlot` | `0x71BDEF0` | Reference count, at least 3 times the next | WorldSystem global |
-| `g_vtActorManager` | `0x5944B38` | RTTI | `ClientActorManager` vtable, checked before use |
-| `g_vtVehicleComponent` | `0x5944B90` | RTTI | `ClientVehicleActorComponent` vtable |
+| `g_vtActorManager` | `0x5944B38` | Constructor signature | `ClientActorManager` vtable, checked before use |
+| `g_vtVehicleComponent` | `0x5944B90` | Constructor signature | `ClientVehicleActorComponent` vtable |
 | `g_hookSite` | `0xB6D526` | Signature | Input update, right after the camera vectors are copied |
 | `g_stickSite` | `0xB6D626` | Signature | Input update, right before the raw stick is read from `+0x48` |
 | `g_keyCheck` | `0x3B0750` | Signature, not required | Chart key condition handler, type `0xEA`. `InstallBrakeKey` checks the table slot holds it |
 | `g_conditionTableCall` | `0x3AA79C` | Signature, not required | A call to the chart condition handler table's getter, `0x3AA5C0`, which is Denuvo-mutated. Found in [stage 15](../tests/stage-15.md) |
 | `g_physicsSlot` | `+0x2C0` | 8-aligned 64-bit load after the actor's `+0x68`, `+0x40`, `+0x140` chain, at least 3 times the next | The physics object's offset. `+0x2D0` on `0x6AF5D198` |
 | `g_vtRodeoUi` | `0x5A75218` | RTTI | `UIGamePlayControlRootMiniGameRodeo` vtable; slot 47 runs each frame of the minigame |
+
+Verified on `0x6B196C20`: the exe has no RTTI for `ClientActorManager`, `ClientVehicleActorComponent` or
+`ClientCharacterControlActorComponent`. It has 1,664 RTTI class names, against 15,843 on `0x6B0D18E9`, and these
+vtables' entry -1 no longer points to a CompleteObjectLocator. `HorseSteer` finds each of the three by the `lea` in its
+constructor that stores it, followed by the constructor's first field stores (`k*VtableSignature`). Each signature
+matches once on every build from `0x6AED2E85` on, and `tools/check_lookups.py` checks them. `vtRodeoUi` still has RTTI.
 
 ```text
 manager    = [[g_worldSystemSlot]+0x30]              rider = [[manager+0x58]+0xD8], the controlled actor
@@ -72,7 +78,7 @@ Steam build 26423880, unless an item names another.
     [stage 40](../tests/stage-40.md).
   - **Cache refresh:** the game rewrites `T10`'s cache byte about once a frame
     ([stage 41](../tests/stage-41.md)).
-  - **Lookup:** `HorseSteer` finds the vtable by RTTI and slot 77 by `kCachedConditionSignature`, whatever `Logging` is
+  - **Lookup:** `HorseSteer` finds the vtable by its constructor's signature and slot 77 by `kCachedConditionSignature`, whatever `Logging` is
     set to, from [stage 39](../tests/stage-39.md) on. `tools/check_lookups.py` checks both builds.
   - **`T167`:** handler table slot `0x167 - 0x83`, reached through the same table as `key_brake`. With `Logging=1` the
     [stage 43](../tests/stage-43.md) probe logs its handler's address.

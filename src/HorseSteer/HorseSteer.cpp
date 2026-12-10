@@ -92,11 +92,15 @@ constexpr int kWorldMinRatio = 3;
 constexpr const char* kPhysicsChainSignature = "8B ?? 68 ?? 8B ?? 40 ?? 8B ?? 40 01 00 00 ?? 8B ?? ?? ?? 00 00";
 constexpr size_t kPhysicsChainRex = 14;
 constexpr size_t kPhysicsChainDisplacement = 17;
-// Class names in RTTI for the vtables.
-constexpr const char* kClassActorManager = ".?AVClientActorManager@pa@@";
-constexpr const char* kClassVehicleComponent = ".?AVClientVehicleActorComponent@pa@@";
+// The class name in RTTI for UIGamePlayControlRootMiniGameRodeo's vtable.
 constexpr const char* kClassRodeoUi = ".?AVUIGamePlayControlRootMiniGameRodeo@uiCommonScript@pa@@";
-constexpr const char* kClassControlComponent = ".?AVClientCharacterControlActorComponent@pa@@";
+// Each constructor's lea rax,[rip+vtable]; mov [obj],rax and its first field stores, for classes the exe has no RTTI
+// for. The distance is to the lea.
+constexpr Signature kActorManagerVtableSignature{"48 8D 05 ?? ?? ?? ?? 48 89 07 48 89 77 40 89 77 48 48 89 77 50", 0};
+constexpr Signature kVehicleComponentVtableSignature{
+    "48 8D 05 ?? ?? ?? ?? 48 89 07 48 89 9F F0 00 00 00 48 C7 87 F8 00 00", 0};
+constexpr Signature kControlComponentVtableSignature{
+    "48 8D 05 ?? ?? ?? ?? 48 89 07 33 C9 48 89 8F B8 00 00 00 48 89 8F C0", 0};
 // The slot of UIGamePlayControlRootMiniGameRodeo's vtable that the game calls every frame while the minigame is open and
 // at no other time.
 constexpr size_t kRodeoUiFrameSlot = 47;
@@ -1561,17 +1565,29 @@ bool LookupSignature(const char* name, const Signature& signature, uintptr_t& ou
     return true;
 }
 
+// Set out to the address that the rip-relative lea at the signature's target loads, and log the result, marked as
+// required or optional for the mod to run. Return whether the signature has exactly one match.
+bool LookupLeaTarget(const char* name, const Signature& signature, uintptr_t& out, bool required) {
+    const std::vector<uintptr_t> hits = FindAll(ParseSignature(signature.text), SectionKind::Code);
+    int32_t displacement = 0;
+    if (hits.size() != 1 || !Read(g_base + hits[0] + signature.distance + 3, displacement)) {
+        LogProblem(required ? "lookup %s FAILED (required): %zu signature matches"
+                            : "lookup %s not found (optional): %zu signature matches",
+                   name, hits.size());
+        return false;
+    }
+    out = hits[0] + signature.distance + 7 + displacement;
+    Log("lookup %s: exe+0x%llX", name, static_cast<unsigned long long>(out));
+    return true;
+}
+
 // Set g_cachedConditionSlot to the slot of ClientCharacterControlActorComponent's vtable that holds the cached condition
 // method, and log the result. Leave it null if the vtable, the method or the slot isn't found.
 void LookupCachedConditionSlot() {
-    const std::vector<uintptr_t> vtables = FindVtables(kClassControlComponent);
-    if (vtables.size() != 1) {
-        LogProblem("lookup vtControlComponent not found (optional): %zu vtables", vtables.size());
-        return;
-    }
-    Log("lookup vtControlComponent: exe+0x%llX", static_cast<unsigned long long>(vtables[0]));
+    uintptr_t vtControlComponent = 0;
+    if (!LookupLeaTarget("vtControlComponent", kControlComponentVtableSignature, vtControlComponent, false)) return;
     if (!LookupSignature("cachedCondition", kCachedConditionSignature, g_cachedCondition, false)) return;
-    auto* vtable = reinterpret_cast<uintptr_t*>(g_base + vtables[0]);
+    auto* vtable = reinterpret_cast<uintptr_t*>(g_base + vtControlComponent);
     for (size_t i = 0; i < kControlVtableSlots; ++i) {
         uintptr_t entry = 0;
         if (!Read(reinterpret_cast<uintptr_t>(&vtable[i]), entry)) break;
@@ -1648,8 +1664,8 @@ bool LookupPhysicsSlot() {
 // of that, because without them only the brake reverse and the brake key's slowdown are lost.
 bool RunLookups() {
     const ULONGLONG start = GetTickCount64();
-    bool ok = LookupVtable("vtActorManager", kClassActorManager, g_vtActorManager);
-    ok &= LookupVtable("vtVehicleComponent", kClassVehicleComponent, g_vtVehicleComponent);
+    bool ok = LookupLeaTarget("vtActorManager", kActorManagerVtableSignature, g_vtActorManager, true);
+    ok &= LookupLeaTarget("vtVehicleComponent", kVehicleComponentVtableSignature, g_vtVehicleComponent, true);
     ok &= LookupVtable("vtRodeoUi", kClassRodeoUi, g_vtRodeoUi);
     ok &= LookupWorldSystemSlot();
     ok &= LookupPhysicsSlot();

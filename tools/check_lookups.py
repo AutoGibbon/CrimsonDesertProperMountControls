@@ -10,12 +10,17 @@ import collections, re, struct, sys
 # Section names change between builds, so sections are told apart by their flags.
 EXEC, WRITE = 0x20000000, 0x80000000
 
-# Class name in RTTI for each vtable.
+# Class name in RTTI for each vtable found by RTTI.
 VTABLES = {
-    "vtActorManager": ".?AVClientActorManager@pa@@",
-    "vtVehicleComponent": ".?AVClientVehicleActorComponent@pa@@",
     "vtRodeoUi": ".?AVUIGamePlayControlRootMiniGameRodeo@uiCommonScript@pa@@",
-    "vtControlComponent": ".?AVClientCharacterControlActorComponent@pa@@",
+}
+
+# Vtables of classes the exe has no RTTI for: each constructor's lea rax,[rip+vtable]; mov [obj],rax and its first field
+# stores, and the lea's distance from the first byte.
+VTABLE_SIGNATURES = {
+    "vtActorManager": ("48 8D 05 ?? ?? ?? ?? 48 89 07 48 89 77 40 89 77 48 48 89 77 50", 0),
+    "vtVehicleComponent": ("48 8D 05 ?? ?? ?? ?? 48 89 07 48 89 9F F0 00 00 00 48 C7 87 F8 00 00", 0),
+    "vtControlComponent": ("48 8D 05 ?? ?? ?? ?? 48 89 07 33 C9 48 89 8F B8 00 00 00 48 89 8F C0", 0),
 }
 
 # Each signature's bytes, and the target's distance from the first byte. The bytes before each site include the field
@@ -132,6 +137,21 @@ KNOWN = {
         "physicsSlot": 0x2D0,
         "vtControlComponent": 0x5B54D90,
         "cachedCondition": 0x3B99E0,
+        "cachedConditionSlot": 78,
+    },
+    0x6B196C20: {  # Steam build of 2026-12-10
+        "vtActorManager": 0x5B9F1F8,
+        "vtVehicleComponent": 0x5B9F248,
+        "vtRodeoUi": 0x5CC91F0,
+        "rodeoUiSlot0": 0x12C7580,
+        "worldSystemSlot": 0x70A64F0,
+        "hookSite": 0xC0EAB6,
+        "stickSite": 0xC0EBB6,
+        "keyCheck": 0x3C6600,
+        "conditionTableCall": 0x3C001C,
+        "physicsSlot": 0x2D0,
+        "vtControlComponent": 0x5B9E7E0,
+        "cachedCondition": 0x3BFEC0,
         "cachedConditionSlot": 78,
     },
 }
@@ -253,6 +273,16 @@ def check(image, known):
             slot0 = struct.unpack_from("<Q", image.data, image.offset(hits[0]))[0] - image.base
             report("rodeoUiSlot0", slot0, "first entry of vtRodeoUi")
 
+    vtables = {}
+    for name, (text, distance) in VTABLE_SIGNATURES.items():
+        hits = image.find_all(signature_pattern(text), is_exec)
+        found = None
+        if len(hits) == 1:
+            lea = hits[0] + distance
+            found = lea + 7 + struct.unpack_from("<i", image.data, image.offset(lea + 3))[0]
+        vtables[name] = found
+        report(name, found, f"{len(hits)} constructor match(es)")
+
     top = world_references(image)
     runner_up = top[1][1] if len(top) > 1 else 0
     clear = bool(top) and top[0][1] >= WORLD_MIN_RATIO * runner_up
@@ -269,12 +299,12 @@ def check(image, known):
         listed = " ".join(f"{h + distance:#x}" for h in hits[:8])
         report(name, hits[0] + distance if len(hits) == 1 else None, f"{len(hits)} match(es): {listed}")
 
-    vtables = find_vtables(image, VTABLES["vtControlComponent"])
+    control = vtables["vtControlComponent"]
     methods = image.find_all(signature_pattern(SIGNATURES["cachedCondition"][0]), is_exec)
     slot = None
-    if len(vtables) == 1 and len(methods) == 1:
+    if control is not None and len(methods) == 1:
         for i in range(CONTROL_VTABLE_SLOTS):
-            if struct.unpack_from("<Q", image.data, image.offset(vtables[0] + 8 * i))[0] - image.base == methods[0]:
+            if struct.unpack_from("<Q", image.data, image.offset(control + 8 * i))[0] - image.base == methods[0]:
                 slot = i
                 break
     report("cachedConditionSlot", slot, "slot of cachedCondition in vtControlComponent")
