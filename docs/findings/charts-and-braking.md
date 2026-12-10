@@ -215,6 +215,10 @@ is, so steering continues, and `TE` as not holding (below). `key_brake` and drif
   charts use CDMW's new `2.06` layout, which CDMW reads from commit `c504d77`; older checkouts misread it as non-empty
   ShareValue sections. `tools/check_charts.py` knows `0x28E`; `chart_node_branches.py` and `chart_branches.py` still only
   know `0x287` and `0x28B`.
+- **Chart numbering on `0x6B196C20` (game 2.07):** Verified on `0x6B196C20`. `AND`, `OR` and `NOT` moved to `0x290`,
+  `0x291` and `0x292`. `T10`, `TE` and `T66` kept their numbers in the horse chart and all 9 step-down charts, which pass
+  `tools/check_charts.py`. CDMW reads these charts from commit `d297b3c`; older checkouts can't decode
+  `r0012_wagon_upper` ("frame event 0 carries sequence 354"), because 2.07 grew five frame-event kinds by 8 bytes.
 - **One-gait drops on other mounts:** `T10` gets them into their slowing node, but they still leave it at the node's
   fixed `TC9` speed. Answering that `TC9` as true at the next gait's speed, while the chart is in the slowing node, could
   make them leave one gait down. `TC9` is type `0xC9`, so it goes through the handler table `InstallBrakeKey` patches.

@@ -8,8 +8,9 @@ Current focus, half-done work and gotchas for the next session. Rewritten at the
 
 - **Boats:** the tester reaches a ship (`boats-reach-ship`). [boats/plan.md](boats/plan.md) says how, and what the
   sailing test after it checks.
-- **Land mounts:** 1.4.1 is on Nexus and works unchanged on game update `0x6B07E5E9` (2026-11-26,
-  [stage-50](tests/stage-50.md)). The work waits on player reports and the next game update.
+- **Land mounts:** 1.4.2 is on Nexus, made for game 2.07 (`0x6B196C20`), where the exe dropped the RTTI that three
+  vtable lookups used ([offsets.md](findings/offsets.md)); `release-1-4-2` in `tasks.json` has its evidence. The work
+  waits on player reports and the next game update.
 
 ## Half done
 
