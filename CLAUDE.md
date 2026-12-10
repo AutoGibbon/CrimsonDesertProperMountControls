@@ -39,9 +39,13 @@ instructions. If its output isn't in context, tell the user the gibbon plugin is
 
 ## Build and deploy
 
+The compiler is Visual Studio 2026 Build Tools. Use the cmake bundled with it: the cmake 3.22 on `PATH` has no
+generator for it.
+
 ```bash
-cmake -S src/HorseSteer -B build/HorseSteer -G "Visual Studio 17 2022" -A x64
-cmake --build build/HorseSteer --config Release
+CMAKE="/c/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe"
+"$CMAKE" -S src/HorseSteer -B build/HorseSteer -G "Visual Studio 18 2026" -A x64
+"$CMAKE" --build build/HorseSteer --config Release
 cp build/HorseSteer/Release/ProperHorseControls.asi "E:/Tools/mods/crimson desert/DMM/mods/"
 ```
 

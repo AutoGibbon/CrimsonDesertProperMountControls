@@ -4,6 +4,8 @@ Writes build/ProperHorseControls-<version>.zip containing ProperHorseControls/ w
 ProperHorseControls.ini, LICENSE and THIRD_PARTY_NOTICES.txt, with Logging=0 in the packed ini whatever src/ has.
 The version is kVersion in src/HorseSteer/HorseSteer.cpp.
 
+Builds with the cmake bundled with the newest Visual Studio that has the C++ tools, found with vswhere.
+
 Usage: python tools/pack.py
 """
 
@@ -17,11 +19,33 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src" / "HorseSteer"
 BUILD = ROOT / "build" / "HorseSteer"
 NAME = "ProperHorseControls"
+VSWHERE = Path(r"C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe")
+# CMake generator name for each Visual Studio major version.
+GENERATORS = {"17": "Visual Studio 17 2022", "18": "Visual Studio 18 2026"}
 
 
 def run(*args: str) -> None:
     print(">", " ".join(args), flush=True)
     subprocess.run(args, cwd=ROOT, check=True)
+
+
+def find_toolchain() -> tuple[str, str]:
+    """Return the cmake bundled with the newest Visual Studio that has the C++ tools, and its generator name."""
+    def query(prop: str) -> str:
+        args = [str(VSWHERE), "-latest", "-products", "*", "-requires",
+                "Microsoft.VisualStudio.Component.VC.Tools.x86.x64", "-property", prop]
+        return subprocess.run(args, check=True, capture_output=True, text=True).stdout.strip()
+
+    path, version = query("installationPath"), query("installationVersion")
+    if not path:
+        sys.exit("no Visual Studio with the C++ tools found")
+    generator = GENERATORS.get(version.split(".")[0])
+    if not generator:
+        sys.exit(f"no CMake generator known for Visual Studio {version}; add it to GENERATORS")
+    cmake = Path(path) / "Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe"
+    if not cmake.is_file():
+        sys.exit(f"cmake not found at {cmake}; install the Visual Studio component 'C++ CMake tools for Windows'")
+    return str(cmake), generator
 
 
 def read_version() -> str:
@@ -41,8 +65,9 @@ def release_ini() -> str:
 
 
 def main() -> None:
-    run("cmake", "-S", str(SRC), "-B", str(BUILD), "-G", "Visual Studio 17 2022", "-A", "x64")
-    run("cmake", "--build", str(BUILD), "--config", "Release")
+    cmake, generator = find_toolchain()
+    run(cmake, "-S", str(SRC), "-B", str(BUILD), "-G", generator, "-A", "x64")
+    run(cmake, "--build", str(BUILD), "--config", "Release")
 
     asi = BUILD / "Release" / f"{NAME}.asi"
     if not asi.is_file():
