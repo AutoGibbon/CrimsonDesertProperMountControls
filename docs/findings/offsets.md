@@ -79,7 +79,7 @@ Steam build 26423880, unless an item names another.
   - **Cache refresh:** the game rewrites `T10`'s cache byte about once a frame
     ([stage 41](../tests/stage-41.md)).
   - **Lookup:** `HorseSteer` finds the vtable by its constructor's signature and slot 77 by `kCachedConditionSignature`, whatever `Logging` is
-    set to, from [stage 39](../tests/stage-39.md) on. `tools/check_lookups.py` checks both builds.
+    set to, from [stage 39](../tests/stage-39.md) on. `tools/check_lookups.py` checks every build in its `KNOWN`.
   - **`T167`:** handler table slot `0x167 - 0x83`, reached through the same table as `key_brake`. With `Logging=1` the
     [stage 43](../tests/stage-43.md) probe logs its handler's address.
 - **From other projects, not yet checked on this install:**
