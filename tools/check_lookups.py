@@ -154,6 +154,21 @@ KNOWN = {
         "cachedCondition": 0x3BFEC0,
         "cachedConditionSlot": 78,
     },
+    0x6B1B65C1: {  # Steam build of 2026-12-11
+        "vtActorManager": 0x5B9F1F8,
+        "vtVehicleComponent": 0x5B9F248,
+        "vtRodeoUi": 0x5CC91F0,
+        "rodeoUiSlot0": 0x12C7650,
+        "worldSystemSlot": 0x70A64F0,
+        "hookSite": 0xC0EB86,
+        "stickSite": 0xC0EC86,
+        "keyCheck": 0x3C6600,
+        "conditionTableCall": 0x3C001C,
+        "physicsSlot": 0x2D0,
+        "vtControlComponent": 0x5B9E7E0,
+        "cachedCondition": 0x3BFEC0,
+        "cachedConditionSlot": 78,
+    },
 }
 
 
