@@ -38,11 +38,12 @@ still worked, while the true shift, the physics object from `+0x2C0` to `+0x2D0`
 ## If all checks pass
 
 1. If `../_shared/exe-baseline/` has no copy of the new exe, copy it there as `CrimsonDesert_<timestamp>.exe`, with the
-   timestamp in uppercase hex as in the existing names. Keep the older copies.
+   timestamp in uppercase hex as in the existing names. Keep the current build's copy and the two before it, and delete
+   any older ones.
 2. Add the build to `KNOWN` in `tools/check_lookups.py` with the addresses it printed, commented
    `# Steam build of <date>`, and run step 1 again to confirm every line reads `ok`. Once an in-game test has run on
    the build, add `; in-game test <test id>` to the comment.
-3. Set `exe_timestamp` and `exe_seen` under `facts` in `docs/state/environment.json`.
+3. Set `exe_timestamp`, `exe_seen` and `exe_baselines` under `facts` in `docs/state/environment.json`.
 4. Propose an in-game smoke test: `Logging=1` in `bin64\ProperHorseControls.ini`, ride the horse, and check that
    `bin64\ProperHorseControls.log` reaches `MOD ACTIVE: all features enabled.` If the user agrees, write it as a new test
    in `docs/tests/`, with a `planned` entry in `docs/state/tests.json`.
