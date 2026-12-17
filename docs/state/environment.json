@@ -26,7 +26,7 @@
       "commit": "a4e281e",
       "date": "2026-12-10",
       "enabled": true,
-      "notes": "Copied from DMM on apply. bin64/ProperHorseControls.ini has Logging=1, from the 0x6B196C20 in-game check"
+      "notes": "Copied from DMM on apply. bin64/ProperHorseControls.ini has Logging=1, from the in-game checks of game updates"
     },
     {
       "name": "ProperHorseControls-1.4.1.zip",
