@@ -154,7 +154,7 @@ KNOWN = {
         "cachedCondition": 0x3BFEC0,
         "cachedConditionSlot": 78,
     },
-    0x6B1B65C1: {  # Steam build of 2026-12-11
+    0x6B1B65C1: {  # Steam build of 2026-12-11; in-game log 2026-12-17 in scratch/probe-runs/game-0x6B1B65C1-play
         "vtActorManager": 0x5B9F1F8,
         "vtVehicleComponent": 0x5B9F248,
         "vtRodeoUi": 0x5CC91F0,
@@ -167,6 +167,21 @@ KNOWN = {
         "physicsSlot": 0x2D0,
         "vtControlComponent": 0x5B9E7E0,
         "cachedCondition": 0x3BFEC0,
+        "cachedConditionSlot": 78,
+    },
+    0x6B2386B5: {  # Steam build of 2026-12-17
+        "vtActorManager": 0x5BA22C0,
+        "vtVehicleComponent": 0x5BA2310,
+        "vtRodeoUi": 0x5CCAEB0,
+        "rodeoUiSlot0": 0x12C9970,
+        "worldSystemSlot": 0x70AA5B0,
+        "hookSite": 0xC0F2E6,
+        "stickSite": 0xC0F3E6,
+        "keyCheck": 0x3C67E0,
+        "conditionTableCall": 0x3C01FC,
+        "physicsSlot": 0x2D0,
+        "vtControlComponent": 0x5BA18A8,
+        "cachedCondition": 0x3C00A0,
         "cachedConditionSlot": 78,
     },
 }
