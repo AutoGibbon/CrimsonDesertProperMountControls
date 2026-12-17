@@ -1,6 +1,6 @@
 # Horse call: teleport distance
 
-Static analysis of `../_shared/exe-baseline/CrimsonDesert_6AF5D198.exe`, PE timestamp `0x6AF5D198`. Addresses are RVAs
+Static analysis of `CrimsonDesert_6AF5D198.exe` (copy since deleted), PE timestamp `0x6AF5D198`. Addresses are RVAs
 specific to that build; on a later build, find them again with the last section. The open work is
 `horse-call-teleport-research` in [../state/tasks.json](../state/tasks.json).
 
